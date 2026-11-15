@@ -1,2 +1,6 @@
 file,episode,published_cph,title,hook_type,stayed_to_watch_pct,avg_view_sec,avg_view_pct,views_24h,new_subs_24h,notes
 ep08.mp4,8,2026-11-10 01:35,Something climbed all 112 steps of the lighthouse (Part 2),fact,,13.6,44.1,56,0,"Part 2; logged at ~73h (Windsor lag, Ep09-12 not in Windsor yet); views/subs are lifetime, not 24h; low reach for a Part 2"
+ep12.mp4,12,2026-11-12,Alexa's voice history showed a user I never added,fact,,17.2,56.7,1102,2,"logged 15 Nov at ~70h+; views/subs lifetime not 24h (Windsor); best reach so far, tech/smart home"
+ep13.mp4,13,2026-11-12,My Uber driver cancelled. I was already in his car…,fact,,17.6,50.3,180,1,"logged 15 Nov; views/subs lifetime not 24h"
+ep14.mp4,14,2026-11-12,The front desk says I keep calling from my room… (Part 1),fact,,17.8,51.0,307,0,"logged 15 Nov; Part 1 (no Part 2 under rules v3); views/subs lifetime not 24h"
+ep15.mp4,15,2026-11-13 03:00,I counted the mall mannequins every hour. There was one extra,rule,,20.8,59.6,509,1,"logged 15 Nov at ~47h; first v3 video (big line-1 text, rule hook); best avg view sec of v3 era; views/subs lifetime"

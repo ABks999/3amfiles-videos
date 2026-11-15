@@ -335,6 +335,146 @@ def mall_hall(mode='wave'):  # long dark mall corridor at 3 AM from my flashligh
     d.polygon([(BW-60,BH),(BW-280,1820),(BW-220,1760),(BW,1880)],fill=(10,10,12)); d.ellipse([BW-300,1770,BW-230,1840],fill=(250,240,210))
     return noise_tex(im,7)
 
+
+# ---------- group chat (Ep16): four friends in a dark living room, a fifth "member" typing ----------
+_GC_BLUE=(60,140,255)
+def _gc_living(im,lamp=True):  # dark apartment living room back wall: window with city lights, shelf, framed photos, lamp
+    d=ImageDraw.Draw(im)
+    d.rectangle([0,0,BW,1250],fill=(14,15,22))
+    for y in range(0,1250,8): d.line([0,y,BW,y],fill=(16,17,24) if (y//8)%2 else (14,15,22))
+    d.rectangle([90,260,520,820],fill=(18,24,40)); stars(d,30,300,seed=4)
+    for k in range(26):
+        x=110+(k*53)%400; y=560+(k*37)%240; d.rectangle([x,y,x+10,y+14],fill=(200,170,90) if k%3 else (120,150,200))
+    d.rectangle([90,260,520,820],outline=(8,8,12),width=14); d.line([305,260,305,820],fill=(8,8,12),width=10)
+    for x in (60,550): d.polygon([(x-40,220),(x+30,220),(x+50,1150),(x-50,1150)],fill=(30,22,30))
+    d.rectangle([660,420,1150,440],fill=(40,32,26))
+    for k,(w,h,c) in enumerate([(40,120,(90,40,40)),(30,140,(40,60,90)),(50,110,(70,70,40)),(36,130,(50,40,70))]): d.rectangle([690+k*55,420-h,690+k*55+w,420],fill=c)
+    d.rectangle([950,320,1100,420],fill=(30,26,22)); d.rectangle([962,332,1088,408],fill=(70,64,58))
+    d.rectangle([700,520,860,680],fill=(36,30,26)); d.rectangle([714,534,846,666],fill=(60,56,62))
+    for k in range(4): d.ellipse([730+k*28,580,754+k*28,604],fill=(40,36,40))
+    if lamp:
+        im=glow(im,(980,800),220,(200,130,60),0.35); d=ImageDraw.Draw(im)
+        d.polygon([(900,720),(1060,720),(1100,860),(860,860)],fill=(200,150,90)); d.rectangle([972,860,988,1180],fill=(40,34,28))
+    return im
+def _person(d,x,y,s,col,face=(150,120,100),hair=(20,16,16),look=0,scared=False,lit=None):  # seated friend from the front, (x,y)=hips
+    d.rounded_rectangle([x-90*s,y-260*s,x+90*s,y],int(40*s),fill=col)
+    d.ellipse([x-62*s,y-400*s,x+62*s,y-250*s],fill=face if not lit else lit)
+    d.chord([x-70*s,y-420*s,x+70*s,y-300*s],180,360,fill=hair); d.rectangle([x-70*s,y-360*s,x-52*s,y-280*s],fill=hair); d.rectangle([x+52*s,y-360*s,x+70*s,y-280*s],fill=hair)
+    ex=look*14*s
+    for k in (-1,1):
+        if scared: d.ellipse([x+k*24*s-12*s+ex,y-348*s,x+k*24*s+12*s+ex,y-324*s],fill=(240,240,240)); d.ellipse([x+k*24*s-5*s+ex,y-342*s,x+k*24*s+5*s+ex,y-330*s],fill=(10,10,10))
+        else: d.ellipse([x+k*24*s-7*s+ex,y-342*s,x+k*24*s+7*s+ex,y-330*s],fill=(20,16,16))
+    if scared: d.ellipse([x-14*s,y-305*s,x+14*s,y-272*s],fill=(30,10,10))
+    else: d.line([x-16*s,y-290*s,x+16*s,y-290*s],fill=(70,40,36),width=max(2,int(4*s)))
+def gc_room(mode='calm'):  # wide: four friends on a couch and the floor around a coffee table, four phones FACE DOWN on the table, lamp light; a dark gap behind the couch
+    im=base((10,10,16),(12,10,12)); im=_gc_living(im); d=ImageDraw.Draw(im)
+    vgrad(d,(0,1250,BW,BH),(36,28,26),(16,13,13))
+    for k in range(10): d.line([0,1300+k*90,BW,1290+k*92],fill=(30,24,22),width=3)
+    # dark gap behind the couch
+    d.rectangle([150,1000,1060,1060],fill=(4,4,6))
+    # couch
+    d.rounded_rectangle([140,1020,1070,1180],40,fill=(50,40,56)); d.rounded_rectangle([140,1150,1070,1360],30,fill=(60,48,66))
+    d.rounded_rectangle([100,1060,230,1380],34,fill=(56,44,62)); d.rounded_rectangle([980,1060,1110,1380],34,fill=(56,44,62))
+    scared=(mode=='stare')
+    _person(d,420,1240,1.0,(120,40,50),look=(1 if scared else 0),scared=scared)
+    _person(d,760,1240,1.0,(40,80,110),face=(170,130,110),hair=(60,36,20),look=(-1 if scared else 0),scared=scared)
+    _person(d,230,1560,1.05,(70,90,60),face=(140,110,90),scared=scared,look=(1 if scared else 0))
+    _person(d,980,1560,1.05,(110,90,40),face=(160,125,105),hair=(10,10,12),scared=scared,look=(-1 if scared else 0))
+    # coffee table + 4 face-down phones + chips, cups
+    d.polygon([(330,1450),(880,1450),(950,1560),(260,1560)],fill=(70,50,36)); d.rectangle([260,1560,950,1590],fill=(46,32,24))
+    for k,x in enumerate((380,500,650,780)):
+        d.rounded_rectangle([x,1470+(k%2)*20,x+70,1510+(k%2)*20],10,fill=(12,12,16))
+    d.ellipse([560,1462,630,1490],fill=(170,40,40)); d.rectangle([840,1430,880,1480],fill=(200,200,210))
+    # the 5th phone glow from behind the couch (cold blue) in calm mode
+    im=glow(im,(600,1010),90,_GC_BLUE,0.25 if mode=='calm' else 0.0)
+    im=cone(im,(980,820),(500,1600),(1150,1600),(200,140,80),0.12,50)
+    d=ImageDraw.Draw(im); d.polygon([(0,BH),(0,1900),(200,2000),(240,BH)],fill=(6,6,8)); d.polygon([(BW,BH),(BW,1880),(1000,2000),(960,BH)],fill=(6,6,8))
+    return noise_tex(im,8)
+def _gc_phone(im,draw_screen,red=False,hand=True):  # big phone held in my hand in the dark, screen built by draw_screen(sd,w,h)
+    d=ImageDraw.Draw(im); px,py,pw,ph=cx,1200,330,600
+    sw_,sh_=2*pw-36,2*ph-56; scr=Image.new('RGB',(sw_,sh_),(12,14,20)); sd=ImageDraw.Draw(scr); draw_screen(sd,sw_,sh_)
+    im=glow(im,(px,py),520,(170,30,30) if red else (40,90,190),0.45); d=ImageDraw.Draw(im)
+    d.rounded_rectangle([px-pw-14,py-ph-14,px+pw+14,py+ph+14],70,fill=(10,10,12)); d.rounded_rectangle([px-pw-14,py-ph-14,px+pw+14,py+ph+14],70,outline=(60,62,70),width=4)
+    im.paste(scr,(px-pw+18,py-ph+28)); d=ImageDraw.Draw(im)
+    if hand:
+        d.polygon([(px-pw-20,py+200),(px-pw-90,py+260),(px-pw-120,BH),(px+60,BH),(px-pw+30,py+ph+10)],fill=(120,88,70))
+        for k in range(3): d.rounded_rectangle([px+pw-10,py+40+k*95,px+pw+60,py+110+k*95],30,fill=(130,96,76))
+    return im
+def _gc_header(sd,w,members='4 members'):
+    sd.rectangle([0,0,w,150],fill=(22,26,34)); sd.text((36,58),'<',font=F(B,46),fill=_GC_BLUE)
+    sd.ellipse([90,35,170,115],fill=(80,60,120)); sd.text((130,75),'B4',font=F(B,32),fill=(255,255,255),anchor='mm')
+    sd.text((195,40),'BESTIES 4EVER',font=F(B,38),fill=(240,242,246)); sd.text((195,92),members,font=F(B,28),fill=(130,140,150))
+def _gc_bub(sd,y,name,lines,col,left=True,w=600,ncol=(150,160,170)):
+    h=30+len(lines)*50; x0=24 if left else w-24-520
+    if name: sd.text((x0+10,y),name,font=F(B,26),fill=ncol); y+=36
+    sd.rounded_rectangle([x0,y,x0+520,y+h],28,fill=col)
+    for k,t in enumerate(lines): sd.text((x0+30,y+18+k*50),t,font=F(B,36),fill=(245,245,248))
+    return y+h+26
+def _typing(sd,y,n,w,red=False):
+    for k in range(min(n,5)):
+        yy=y+k*0; x=40+k*112; sd.rounded_rectangle([x,yy,x+96,yy+56],28,fill=(150,30,26) if (red and k==4) else (44,48,58))
+        for j in range(3): sd.ellipse([x+18+j*22,yy+20,x+32+j*22,yy+34],fill=(220,220,230))
+    sd.text((w/2,y+110),f'{n} people are typing...',font=F(B,44),fill=(255,90,80) if red else (200,210,230),anchor='mm')
+def gc_typing(mode='five'):  # phone in my hand, dark room: group chat '4 members' but FIVE typing bubbles, '5 people are typing...' (low on the screen, under the line-1 text)
+    def scr(sd,w,h):
+        _gc_header(sd,w)
+        sd.text((w/2,200),'Today 3:07 AM',font=F(B,26),fill=(110,120,130),anchor='mm')
+        y=_gc_bub(sd,250,'Mia',['ok who keeps typing'],(48,52,62))
+        y=_gc_bub(sd,y,'Josh',['not me lol'],(48,52,62))
+        if mode=='me':
+            y=_gc_bub(sd,y,'Ana',['who is that on','the couch with us'],(150,26,22),ncol=(255,120,110))
+            _typing(sd,y+10,4,w,red=True)
+            sd.text((w/2,y+180),'You are typing...',font=F(B,40),fill=(255,90,80),anchor='mm')
+        else:
+            y=_gc_bub(sd,y,'',['phones down guys'],_GC_BLUE,left=False,w=w)
+            sd.rectangle([20,h-470,w-20,h-170],fill=(28,14,18)); sd.rectangle([20,h-470,w-20,h-170],outline=(200,40,36),width=4)
+            _typing(sd,h-430,5,w,red=True)
+        sd.rounded_rectangle([24,h-120,w-24,h-36],40,fill=(30,34,42)); sd.text((64,h-78),'Message...',font=F(B,30),fill=(110,120,130),anchor='lm')
+    im=base((6,6,10),(10,8,10)); im=_gc_living(im,lamp=False); d=ImageDraw.Draw(im)
+    vgrad(d,(0,1250,BW,BH),(20,16,16),(8,7,8))
+    if mode=='me':  # four friends behind the phone, staring at me, lit by their screens
+        for x in (130,1080):
+            d.ellipse([x-70,600,x+70,760],fill=(70,80,110)); d.rounded_rectangle([x-110,750,x+110,1250],40,fill=(16,18,26))
+            for k in (-1,1): d.ellipse([x+k*24-12,668,x+k*24+12,690],fill=(240,240,240))
+    im=_gc_phone(im,scr,red=True)
+    return noise_tex(im,7)
+def gc_msg(mode='photo'):  # phone: a message from an unknown number '+63 ??? ????', a photo loading; count = 'Count yourselves.' in red
+    def scr(sd,w,h):
+        _gc_header(sd,w,'4 members  +1')
+        sd.text((w/2,200),'3:09 AM',font=F(B,26),fill=(110,120,130),anchor='mm')
+        y=_gc_bub(sd,250,'Josh',['guys stop. seriously'],(48,52,62))
+        if mode=='photo':
+            y+=10; sd.text((34,y),'+63 9?? ??? ????',font=F(B,28),fill=(255,110,100)); y+=40
+            sd.rounded_rectangle([24,y,544,y+520],28,fill=(30,32,40))
+            for k in range(6): sd.line([24,y+80*k+40,544,y+80*k],fill=(40,42,52),width=30)
+            sd.ellipse([234,y+210,334,y+310],outline=(200,200,210),width=8); sd.arc([234,y+210,334,y+310],0,120,fill=_GC_BLUE,width=10)
+            sd.text((284,y+380),'IMG_0307.jpg',font=F(B,28),fill=(160,170,180),anchor='mm')
+        else:
+            y=_gc_bub(sd,y,'Mia',['who sent that'],(48,52,62))
+            y+=20; sd.text((34,y),'+63 9?? ??? ????',font=F(B,30),fill=(255,110,100)); y+=44
+            sd.rounded_rectangle([24,y,560,y+170],30,fill=(150,24,20)); sd.text((60,y+40),'Count',font=F(B,54),fill=(255,240,236)); sd.text((60,y+100),'yourselves.',font=F(B,54),fill=(255,240,236))
+        sd.rounded_rectangle([24,h-120,w-24,h-36],40,fill=(30,34,42)); sd.text((64,h-78),'Message...',font=F(B,30),fill=(110,120,130),anchor='lm')
+    im=base((6,6,10),(10,8,10)); im=_gc_living(im); d=ImageDraw.Draw(im); vgrad(d,(0,1250,BW,BH),(22,18,18),(8,7,8))
+    im=_gc_phone(im,scr,red=(mode=='count'))
+    return noise_tex(im,7)
+def gc_photo():  # phone shows the photo: four heads on the couch seen from BEHIND, phone glow on the table; a pale hand on the couch back in the corner
+    def scr(sd,w,h):
+        sd.rectangle([0,0,w,h],fill=(4,4,6)); sd.text((w/2,60),'IMG_0307.jpg',font=F(B,30),fill=(170,170,180),anchor='mm')
+        py0,py1=180,h-200
+        sd.rectangle([0,py0,w,py1],fill=(26,24,30))
+        sd.ellipse([w-200,py0+120,w-40,py0+300],fill=(150,110,60))  # lamp seen from behind the couch
+        sd.rectangle([0,py0+560,w,py1],fill=(40,34,30)); sd.polygon([(120,py0+640),(w-120,py0+640),(w-60,py0+720),(60,py0+720)],fill=(70,50,36))
+        for k,(x,c) in enumerate([(130,(20,16,16)),(260,(60,36,20)),(400,(10,10,12)),(530,(20,16,16))]):
+            sd.ellipse([x-60,py0+420,x+60,py0+560],fill=c); sd.rectangle([x-80,py0+540,x+80,py0+620],fill=(30,26,34))
+        sd.rectangle([0,py0+600,w,py0+700],fill=(46,36,52))  # couch back, close to camera
+        sd.polygon([(60,py0+600),(110,py0+560),(130,py0+600)],fill=(210,200,190))  # fingers on the couch back
+        for k in range(4): sd.line([70+k*16,py0+600,62+k*18,py0+570],fill=(220,210,200),width=8)
+        sd.text((w-30,py1-30),'03:07',font=F(M,30),fill=(255,180,80),anchor='rs')
+        sd.text((w/2,h-110),'Sent by +63 9?? ??? ????',font=F(B,28),fill=(255,110,100),anchor='mm')
+    im=base((6,6,10),(10,8,10)); im=_gc_living(im); d=ImageDraw.Draw(im); vgrad(d,(0,1250,BW,BH),(22,18,18),(8,7,8))
+    im=_gc_phone(im,scr,red=True)
+    return noise_tex(im,7)
+
 SC_EXTRA={
     'hotel_phone':hotel_phone,'hotel_phone_red':lambda:hotel_phone('red'),  # beige hotel desk phone ringing; display FRONT DESK / BATHROOM 414
     'hotel_room':hotel_room,  # wide hotel room: me sitting on the bed, closed bathroom door with light under it
@@ -347,4 +487,11 @@ SC_EXTRA={
     'mall_cctv':mall_cctv,  # CCTV wall, food court with mannequins, counter shows 10
     'mall_cctv_guard':lambda:mall_cctv('guard'),  # CCTV: a mannequin in a guard uniform close to cam 4, counter 11
     'mall_hall':mall_hall,  # dark mall corridor, one mannequin in the middle of the walkway waving in the flashlight beam
+    'gc_typing':gc_typing,  # phone: group chat with 4 members, FIVE typing bubbles, '5 people are typing...'
+    'gc_typing_me':lambda:gc_typing('me'),  # phone: friends texting 'who is that on the couch with us', 'You are typing...'; four friends staring at me behind it
+    'gc_room':gc_room,  # wide: four friends on a couch around a coffee table, phones face down, faint blue glow behind the couch
+    'gc_stare':lambda:gc_room('stare'),  # same room: all four friends staring at me in terror
+    'gc_msg':gc_msg,  # phone: unknown number sends a photo IMG_0307 (loading)
+    'gc_count':lambda:gc_msg('count'),  # phone: unknown number: 'Count yourselves.' in red
+    'gc_photo':gc_photo,  # phone: photo of the four of us from behind the couch, pale fingers on the couch back
 }
