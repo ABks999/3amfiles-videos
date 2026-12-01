@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIGZIP | Cropped hoodie with a giant zipper</title>
+<meta name="description" content="Cropped zip hoodie with an oversized zipper. Grey with pink or all black.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2ef;--ink:#111;--muted:#666;--pink:#ff3d8b;--card:#fff;--line:#e2ded8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+a{color:inherit}
+.bar{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:8px 16px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px;max-width:1100px;margin:auto}
+.logo{font-family:"Archivo Black",sans-serif;font-size:24px;letter-spacing:-1px}
+.logo span{color:var(--pink)}
+main{max-width:1100px;margin:auto;padding:0 16px 48px}
+.product{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.gallery img{width:100%;border-radius:14px;background:#fff;display:block}
+.thumbs{display:flex;gap:10px;margin-top:10px}
+.thumbs img{width:80px;border-radius:10px;cursor:pointer;border:2px solid transparent}
+.thumbs img.on{border-color:var(--ink)}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-1px}
+.price{font-size:26px;font-weight:600;margin:14px 0}
+.price s{color:var(--muted);font-size:18px;font-weight:400;margin-left:8px}
+.lead{color:#333;margin-bottom:22px}
+.label{font-weight:600;font-size:14px;margin:18px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--card);padding:10px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+.opt.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.buy{display:block;width:100%;margin-top:24px;padding:18px;border:0;border-radius:999px;background:var(--pink);color:#fff;font:600 17px Inter,sans-serif;cursor:pointer;text-align:center;text-decoration:none}
+.buy:hover{filter:brightness(.95)}
+.note{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+.facts{list-style:none;margin-top:24px;border-top:1px solid var(--line)}
+.facts li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+section{margin-top:64px}
+h2{font-family:"Archivo Black",sans-serif;font-size:28px;letter-spacing:-.5px;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.box{background:var(--card);border-radius:14px;padding:20px}
+.box b{display:block;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
+th,td{padding:12px;text-align:center;border-bottom:1px solid var(--line)}
+th{background:#ece9e4}
+details{background:var(--card);border-radius:12px;padding:16px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:8px;color:#333}
+footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font-size:13px;color:var(--muted)}
+@media(max-width:800px){.product{grid-template-columns:1fr;gap:24px}.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar">Free worldwide shipping · 14-day returns</div>
+<header><div class="logo">BIG<span>ZIP</span></div><a href="#faq">FAQ</a></header>
+
+<main>
+<div class="product">
+  <div class="gallery">
+    <img id="main" src="img/hoodie-gray.jpg" alt="Grey cropped hoodie with giant pink zipper">
+    <div class="thumbs">
+      <img class="on" data-c="gray" src="img/hoodie-gray.jpg" alt="Grey with pink zipper">
+      <img data-c="black" src="img/hoodie-black.jpg" alt="Black with black zipper">
+    </div>
+  </div>
+
+  <div>
+    <h1>The zipper everyone asks about.</h1>
+    <div class="price"><span id="price"></span><s id="was"></s></div>
+    <p class="lead">Cropped zip hoodie with an oversized zipper down the front. Fitted cut, long sleeves and a kangaroo pocket. Simple enough for every day, and the zipper does the rest.</p>
+
+    <div class="label">Colour: <span id="cname">Grey / pink</span></div>
+    <div class="opts" id="colors">
+      <button class="opt on" data-c="gray">Grey / pink</button>
+      <button class="opt" data-c="black">Black / black</button>
+    </div>
+
+    <div class="label">Size</div>
+    <div class="opts" id="sizes">
+      <button class="opt">S</button><button class="opt on">M</button><button class="opt">L</button><button class="opt">XL</button>
+    </div>
+
+    <a class="buy" id="buy" href="#">Buy now</a>
+    <p class="note" id="note">Secure checkout with card, Apple Pay and Google Pay via Stripe</p>
+
+    <ul class="facts">
+      <li>📦 Delivery in 8 to 15 business days, with tracking</li>
+      <li>↩️ 14-day returns</li>
+      <li>📏 Fitted cut. Between sizes? Size up</li>
+    </ul>
+  </div>
+</div>
+
+<section>
+  <h2>Why this one</h2>
+  <div class="grid3">
+    <div class="box"><b>A statement without trying too hard</b>A basic hoodie, but the zipper makes the outfit.</div>
+    <div class="box"><b>Cropped fit</b>Made for baggy jeans, cargos and high-waisted pants.</div>
+    <div class="box"><b>Two colours</b>Grey with pink if you want to be seen. All black if you want to keep it clean.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Size guide</h2>
+  <table>
+    <tr><th>Size</th><th>Length (cm)</th><th>Chest (cm)</th><th>Sleeve (cm)</th><th>Shoulder (cm)</th></tr>
+    <tr><td>S</td><td>60.5</td><td>85</td><td>83</td><td>39</td></tr>
+    <tr><td>M</td><td>62.5</td><td>93</td><td>85</td><td>41</td></tr>
+    <tr><td>L</td><td>64.5</td><td>101</td><td>87</td><td>43</td></tr>
+    <tr><td>XL</td><td>66.5</td><td>109</td><td>89</td><td>45</td></tr>
+  </table>
+  <p class="note">Measured by hand, so allow 1 to 3 cm difference.</p>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <details><summary>How long does delivery take?</summary><p>8 to 15 business days. You get a tracking number by email once your order ships.</p></details>
+  <details><summary>Can I return it?</summary><p>Yes. You have 14 days from delivery to return it. Email us and we will send you the return address.</p></details>
+  <details><summary>How do I pay?</summary><p>Card, Apple Pay or Google Pay via Stripe. We never see your card details.</p></details>
+  <details><summary>How do I contact you?</summary><p>Email <a id="mail" href="#"></a> or DM us on TikTok.</p></details>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> BIGZIP · <a id="mail2" href="#"></a></footer>
+
+<script>
+/* ====== RET HER ====== */
+const SHOP = {
+  price: 39,           // salgspris
+  currency: "€",       // valuta der vises (Stripe kan selv vise kundens lokale valuta)
+  was: 0,              // før-pris: kun hvis du reelt har solgt til den pris de sidste 30 dage (EU-regel)
+  email: "hello@bigzip.shop",
+  // Indsæt dine Stripe Payment Links her (et pr. farve):
+  stripe: {
+    gray:  "https://buy.stripe.com/6oUeVedqeae7agu9AC4Ni00",
+    black: "https://buy.stripe.com/00wbJ25XMcmf4Wa8wy4Ni01"
+  }
+};
+/* ===================== */
+
+const names={gray:"Grey / pink",black:"Black / black"};
+let color="gray", size="M";
+const $=id=>document.getElementById(id);
+$("price").textContent=SHOP.currency+SHOP.price;
+if(SHOP.was) $("was").textContent=SHOP.currency+SHOP.was;
+$("yr").textContent=new Date().getFullYear();
+for(const id of ["mail","mail2"]){ $(id).textContent=SHOP.email; $(id).href="mailto:"+SHOP.email; }
+
+function setColor(c){
+  color=c;
+  $("main").src="img/hoodie-"+c+".jpg";
+  $("main").alt=names[c];
+  $("cname").textContent=names[c];
+  document.querySelectorAll("[data-c]").forEach(e=>e.classList.toggle("on",e.dataset.c===c));
+}
+document.querySelectorAll("[data-c]").forEach(e=>e.onclick=()=>setColor(e.dataset.c));
+document.querySelectorAll("#sizes .opt").forEach(b=>b.onclick=()=>{
+  size=b.textContent;
+  document.querySelectorAll("#sizes .opt").forEach(x=>x.classList.toggle("on",x===b));
+});
+$("buy").onclick=e=>{
+  e.preventDefault();
+  const link=SHOP.stripe[color];
+  if(!link){ alert("Coming soon."); return; }
+  // Størrelse og farve sendes med som reference, så du kan se dem i Stripe
+  const ref=encodeURIComponent(color+"-"+size);
+  location.href=link+(link.includes("?")?"&":"?")+"client_reference_id="+ref;
+};
+</script>
+</body>
+</html>
